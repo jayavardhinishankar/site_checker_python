@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Connectivity Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="main-body">
+
+    <div class="navbar">
+        <h2>🌐 Site Connectivity Checker</h2>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <div class="card">
+        <form method="POST">
+            <input type="text" name="url" placeholder="Enter website URL (example: google.com)" required>
+            <button type="submit">Check Status</button>
+        </form>
+
+        {% if status %}
+        <div class="result">
+            <h3>{{ url }}</h3>
+
+            {% if status == "Online" %}
+                <p class="online">✅ Site is Online</p>
+            {% else %}
+                <p class="offline">❌ Site is Offline</p>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
